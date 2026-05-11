@@ -21,4 +21,15 @@ describe("Navigation Tests", () => {
     cy.get("#cardSetPage").click();
     cy.get("main").should("contain.text", "Study Set Library");
   });
+  it("Home link exists", () => {
+    cy.get("#homePage").should("exist");
+  });
+
+  it("About link exists", () => {
+    cy.get("#aboutPage").should("exist");
+  });
+
+  it("Card Sets link exists", () => {
+    cy.get("#cardSetPage").should("exist");
+  });
 });

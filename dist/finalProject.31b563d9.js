@@ -177,7 +177,7 @@
 
   // Only insert newRequire.load when it is actually used.
   // The code in this file is linted against ES5, so dynamic import is not allowed.
-  // INSERT_LOAD_HERE
+  function $parcel$resolve(url) {  url = importMap[url] || url;  return import.meta.resolve(distDir + url);}newRequire.resolve = $parcel$resolve;
 
   Object.defineProperty(newRequire, 'root', {
     get: function () {
@@ -1025,20 +1025,20 @@ parcelHelpers.export(exports, "createLabel", ()=>createLabel);
 parcelHelpers.export(exports, "createInput", ()=>createInput);
 parcelHelpers.export(exports, "createSubmitButton", ()=>createSubmitButton);
 const createElement = (elementType, text)=>{
-    var element = document.createElement(elementType);
+    const element = document.createElement(elementType);
     element.textContent = text;
     return element;
 };
 //Creates images with alt
 const createImage = (url, alt)=>{
-    var img = document.createElement("img");
+    const img = document.createElement("img");
     img.src = url;
-    img.alt;
+    img.alt = alt;
     return img;
 };
 // Create a header element with specified text and data attribute
 const createHeader = (headerType, text, dataCy)=>{
-    var header = document.createElement(headerType);
+    const header = document.createElement(headerType);
     header.textContent = text;
     header.setAttribute("data-cy", dataCy);
     return header;
@@ -1055,7 +1055,7 @@ const createToggleButton = (text, element)=>{
 // Form Helper Functions
 // Helper function to create a label element
 const createLabel = (text, htmlFor)=>{
-    var label = document.createElement("label");
+    const label = document.createElement("label");
     label.textContent = text;
     label.setAttribute("for", htmlFor);
     return label;
@@ -1068,7 +1068,7 @@ const createInput = (name)=>{
     return input;
 };
 const createSubmitButton = (value)=>{
-    var submit = document.createElement("input");
+    const submit = document.createElement("input");
     submit.type = "submit";
     submit.value = value;
     return submit;
@@ -1086,12 +1086,12 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "shuffle", ()=>shuffle);
 const shuffle = (cards)=>{
-    var current = cards.length;
-    var newCardsArray = [
+    let current = cards.length;
+    const newCardsArray = [
         ...cards
     ];
-    while(current != 0){
-        let randomIndex = Math.floor(Math.random() * current);
+    while(current !== 0){
+        const randomIndex = Math.floor(Math.random() * current);
         current--;
         [newCardsArray[current], newCardsArray[randomIndex]] = [
             newCardsArray[randomIndex],
@@ -1166,10 +1166,9 @@ const submitSet = (e, setCards)=>{
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "renderAboutPage", ()=>renderAboutPage);
-var _aboutImagePng = require("../images/aboutImage.png");
-var _aboutImagePngDefault = parcelHelpers.interopDefault(_aboutImagePng);
 // This function creates a header element
 var _utilityRenderFunctionsJs = require("./utilityRenderFunctions.js");
+const aboutPageImage = new URL(require("6a7d8981d26313e1"));
 const renderAboutPage = ()=>{
     // Clear the main content area
     const main = document.querySelector("main");
@@ -1188,7 +1187,7 @@ const renderAboutPage = ()=>{
     let text = "Whether you're studying at night or during the day, Study Night's flashcard application is designed to help you grow your skills in any subject. Whether you're preparing for an exam or learning a new language, Study Night makes it easy to create flashcard sets that are available anytime, anywhere.\n\nStudy Night was created by experienced educators and developers who are passionate about helping students achieve their goals and making learning more accessible.";
     const aboutP = (0, _utilityRenderFunctionsJs.createElement)("p", text);
     // Create and set up the image
-    const aboutImage = (0, _utilityRenderFunctionsJs.createImage)((0, _aboutImagePngDefault.default), "Child Studying");
+    const aboutImage = (0, _utilityRenderFunctionsJs.createImage)(aboutPageImage, "Child Studying");
     // Append the text elements to the text container
     textContainer.append(heading, subHeading, aboutP);
     // Append the text container and image to the outer container
@@ -1197,17 +1196,19 @@ const renderAboutPage = ()=>{
     main.append(containerOuter);
 };
 
-},{"../images/aboutImage.png":"khGba","./utilityRenderFunctions.js":"guzyD","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"khGba":[function() {},{}],"bA49a":[function(require,module,exports,__globalThis) {
+},{"./utilityRenderFunctions.js":"guzyD","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","6a7d8981d26313e1":"bnfEH"}],"bnfEH":[function(require,module,exports,__globalThis) {
+module.exports = module.bundle.resolve("aboutImage.1cc08834.png") + "?" + Date.now();
+
+},{}],"bA49a":[function(require,module,exports,__globalThis) {
 //DO NOT CHANGE ANYTHING IN THIS FILE//
 // This file is responsible for loading the home page
 //Imports image for homepage
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "renderHomePage", ()=>renderHomePage);
-var _homePagePng = require("../images/homePage.png");
-var _homePagePngDefault = parcelHelpers.interopDefault(_homePagePng);
 //Helper functions
 var _utilityRenderFunctionsJs = require("./utilityRenderFunctions.js");
+const homePageImage = new URL(require("797e22cfb8f520cf"));
 //Renders home page
 const renderHomePage = ()=>{
     //Gets main element
@@ -1218,7 +1219,7 @@ const renderHomePage = ()=>{
     //Creates subheader element
     const subHeading = (0, _utilityRenderFunctionsJs.createElement)("h2", "A Digital Study Solution for the Modern World");
     //Creates elements
-    const image = (0, _utilityRenderFunctionsJs.createImage)((0, _homePagePngDefault.default), "Desk of laptops");
+    const image = (0, _utilityRenderFunctionsJs.createImage)(homePageImage, "Desk of laptops");
     //Container for elements
     const homeContainer = document.createElement("div");
     homeContainer.className = "homeContainer";
@@ -1226,6 +1227,9 @@ const renderHomePage = ()=>{
     main.append(homeContainer);
 };
 
-},{"../images/homePage.png":"4K0cp","./utilityRenderFunctions.js":"guzyD","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"4K0cp":[function() {},{}]},["5j6Kf","a0t4e"], "a0t4e", "parcelRequire31f1", {})
+},{"./utilityRenderFunctions.js":"guzyD","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","797e22cfb8f520cf":"jr4hQ"}],"jr4hQ":[function(require,module,exports,__globalThis) {
+module.exports = module.bundle.resolve("homePage.e8c775df.png") + "?" + Date.now();
+
+},{}]},["5j6Kf","a0t4e"], "a0t4e", "parcelRequire31f1", {}, "./", "/")
 
 //# sourceMappingURL=finalProject.31b563d9.js.map
